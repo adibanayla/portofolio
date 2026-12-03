@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corporate Bond Yields – Adiba Nayla Savitri</title>
+<title>Fed Rate Spillover – Adiba Nayla Savitri</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Pinyon+Script&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
@@ -16,38 +16,57 @@
   
   <div class="project-header">
     <p class="pj-num">( 01 )</p>
-    <h1 class="hand">Corporate Bond Yields</h1>
-    <p class="pj-tag">Financial econometrics</p>
+    <h1 class="hand">Fed Rate Spillover</h1>
+    <p class="pj-tag">VECM · Time series econometrics</p>
   </div>
 
   <div class="project-body">
     <h2>Problem Statement</h2>
-    <p>How do macroeconomic factors (SBI rate, exchange rate, inflation) and firm-specific factors (firm size, DER) affect corporate bond yields in Indonesia? Understanding this is crucial for investors to manage risk and for companies to determine optimal bond issuance pricing.</p>
+    <p>How does a US Federal Reserve rate hike transmit to the Indonesian rupiah exchange rate and domestic inflation? During the 2022–2023 global tightening cycle, concerns grew that Fed hikes would pressure the rupiah downward and feed into inflation — but the transmission mechanism remained unclear.</p>
+    <p>This study models the spillover of the Federal Funds Rate (FFR) to the BI-Rate, the rupiah exchange rate, and Indonesia's Consumer Price Index (CPI) using a <strong>Vector Error Correction Model (VECM)</strong> over 120 monthly observations from January 2015 to December 2024.</p>
 
-    <h2>Methodology</h2>
-    <p>The study utilized <strong>Multiple Linear Regression</strong> on a panel dataset. The data was collected from various corporate bonds listed on the Indonesia Stock Exchange (IDX) over a 5-year period. Assumption tests (normality, multicollinearity, heteroscedasticity) were conducted to ensure the model's validity.</p>
-    
+    <h2>Methodology & Data</h2>
+    <p>Four variables were modeled as a system: <strong>FFR</strong>, <strong>BI-Rate (BIR)</strong>, <strong>log rupiah exchange rate (LKURS)</strong>, and <strong>log CPI (LIHK)</strong>. The analysis followed a sequential procedure:</p>
+    <ul>
+      <li><strong>Unit root tests</strong> (ADF, PP, KPSS) to confirm all variables are I(1).</li>
+      <li><strong>Optimum lag selection</strong> and VAR stability check.</li>
+      <li><strong>Johansen cointegration test</strong> — detecting <strong>two persistent cointegrating relationships</strong> after including a pandemic dummy.</li>
+      <li><strong>Toda-Yamamoto causality test</strong> for valid Granger precedence on I(1) data.</li>
+      <li><strong>Impulse Response Functions (IRF)</strong> and <strong>Forecast Error Variance Decomposition (FEVD)</strong>.</li>
+      <li><strong>Weak exogeneity tests</strong> and <strong>rolling-origin forecast evaluation</strong> with the Diebold-Mariano test.</li>
+    </ul>
+    <p>All computations were run in R using the <code>urca</code> and <code>vars</code> packages, with <code>aTSA</code> and <code>tsDyn</code> as cross-checks.</p>
+
     <h2>Analysis & Output</h2>
-    <p>Here is the regression summary output generated from R:</p>
-    
-    <!-- CONTOH CARA MASUKIN GAMBAR/CHART -->
+    <p>Key visual outputs from the analysis (generated in R):</p>
+
     <div class="chart-container">
-      <img src="images/chart1.png" alt="Regression Output" onerror="this.src='https://via.placeholder.com/800x400?text=Masukkan+Gambar+Chart+Disini'; this.style.opacity='0.5';">
-      <p class="chart-caption">Figure 1: Multiple Linear Regression Summary Output</p>
+      <img src="assets/vecm-irf.png" alt="Impulse Response Functions" onerror="this.src='https://via.placeholder.com/800x400?text=IRF+Plot+(assets/vecm-irf.png)'; this.style.opacity='0.5';">
+      <p class="chart-caption">Figure 1: Impulse Response Functions — responses of BIR, LKURS, and LIHK to FFR and BIR shocks.</p>
     </div>
 
-    <p>Berdasarkan output di atas, variabel SBI Rate dan Exchange Rate memiliki p-value < 0.05, yang berarti signifikan secara statistik.</p>
+    <div class="chart-container">
+      <img src="assets/vecm-vdc.png" alt="Variance Decomposition" onerror="this.src='https://via.placeholder.com/800x400?text=VDC+Plot+(assets/vecm-vdc.png)'; this.style.opacity='0.5';">
+      <p class="chart-caption">Figure 2: Forecast Error Variance Decomposition of the rupiah exchange rate over 60 months.</p>
+    </div>
 
-    <h2>Results & Insight</h2>
+    <div class="chart-container">
+      <img src="assets/vecm-coint.png" alt="Cointegration Test" onerror="this.src='https://via.placeholder.com/800x400?text=Johansen+Test+Table+(assets/vecm-coint.png)'; this.style.opacity='0.5';">
+      <p class="chart-caption">Figure 3: Johansen cointegration test — trace and maximum eigenvalue statistics.</p>
+    </div>
+
+    <h2>Results & Insights</h2>
     <ul>
-      <li><strong>SBI Rate:</strong> Berpengaruh positif signifikan. Kenaikan suku bunga acuan membuat yield obligasi ikut naik untuk mengompensasi risiko.</li>
-      <li><strong>Exchange Rate:</strong> Berpengaruh positif signifikan. Depresiasi Rupiah meningkatkan kekhawatiran investor terhadap inflasi, sehingga menuntut yield yang lebih tinggi.</li>
-      <li><strong>Firm Size:</strong> Berpengaruh negatif. Perusahaan besar dianggap lebih aman (low risk), sehingga yield yang ditawarkan lebih rendah.</li>
+      <li><strong>Two cointegrating relationships</strong> were detected after controlling for the pandemic dummy — confirming a stable long-run equilibrium among the four variables.</li>
+      <li><strong>FFR affects BI-Rate and CPI</strong>, but <strong>not the exchange rate directly</strong>. BI-Rate, in turn, <strong>does affect the exchange rate</strong> — the spillover is <em>indirect</em>, transmitted through domestic monetary policy.</li>
+      <li>Over 60 months, <strong>BI-Rate explains 68.27%</strong> of exchange-rate variance, while <strong>FFR contributes only 3.18%</strong>.</li>
+      <li>Exchange-rate and CPI responses to BI-Rate shocks are <strong>robust to variable ordering</strong>; responses to FFR shocks are insignificant and sensitive to Cholesky ordering.</li>
+      <li>FFR and BI-Rate <strong>fail to reject weak exogeneity</strong> — long-run adjustment is driven by the exchange rate and CPI.</li>
+      <li>In forecasting, VECM <strong>outperforms the naive benchmark for CPI at a 3-month horizon</strong> (p = 0.0025); other horizons are only indicative.</li>
     </ul>
 
     <h2>Conclusion</h2>
-    <p>Investors should closely monitor central bank policies and currency stability, as these macro variables are the main drivers of bond yield fluctuations. For corporations, maintaining a strong balance sheet (large firm size) is key to lowering borrowing costs.</p>
-  </div>
+    <p>The spillover of US monetary policy to Indonesia operates <strong>mainly indirectly through the BI-Rate</strong>, rather than through a direct FFR–exchange-rate channel. The VECM is better suited for analyzing the <strong>transmission mechanism</strong> than for pure forecasting — residuals are non-normal and contain ARCH effects. These findings imply that monitoring the global rate cycle should be factored into BI-Rate policymaking to safeguard inflation stability.</p>
 </div>
 
 </body>

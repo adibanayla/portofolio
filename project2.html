@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate Bond Yield – Adiba Nayla Savitri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Pinyon+Script&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="project-page">
+  <a href="index.html#work" class="back-link">&larr; Back to Portfolio</a>
+
+  <div class="project-header">
+    <p class="pj-num">( 02 )</p>
+    <h1 class="hand">Corporate Bond Yield</h1>
+    <p class="pj-tag">Panel data regression · Random Effects · Econometrics</p>
+  </div>
+
+  <div class="project-body">
+    <h2>Problem Statement</h2>
+    <p>What drives the yield investors demand on Indonesian corporate bonds: the macroeconomic environment, or the financial health of the issuing company? Theory points to both. The Fisher Effect links inflation and interest rates to nominal yield, while Signaling Theory suggests that large, low-debt firms are seen as safer and can issue at lower yields. Empirical results, however, are mixed.</p>
+    <p>This study models bond yield as a function of five variables: the <strong>SBI interest rate</strong>, the <strong>IDR/USD exchange rate</strong>, <strong>firm size</strong> (log of total assets), <strong>Debt-to-Equity Ratio (DER)</strong>, and <strong>inflation</strong>, using <strong>panel data regression</strong> on corporate bonds listed on the Indonesia Stock Exchange, observed semi-annually from H2 2008 to H2 2010.</p>
+
+    <h2>Methodology &amp; Data</h2>
+    <p>Macro data came from Bank Indonesia (SEKI-BI) and BPS, and firm-level data from IDX financial statements. The analysis followed a sequential procedure:</p>
+    <ul>
+      <li><strong>Multicollinearity check</strong> with Variance Inflation Factor (all VIF &lt; 10).</li>
+      <li><strong>Model selection</strong> among Common Effect, Fixed Effect, and Random Effect using the <strong>Chow</strong>, <strong>Hausman</strong>, and <strong>Lagrange Multiplier</strong> tests.</li>
+      <li><strong>Outlier detection</strong> with studentized residuals.</li>
+      <li><strong>Diagnostic tests</strong>: Breusch-Pagan (heteroskedasticity), Wooldridge (serial correlation), and Pesaran CD (cross-sectional dependence).</li>
+      <li><strong>Endogeneity test</strong> (Wu-Hausman specification) to decide whether instrumental variables / 2SLS were needed.</li>
+      <li><strong>Hypothesis testing</strong>: adjusted R&sup2;, Wald chi-square (simultaneous), and t-tests (partial) with <strong>robust standard errors</strong>.</li>
+    </ul>
+    <p>All computations were run in R Studio.</p>
+
+    <h2>Analysis &amp; Output</h2>
+    <p>Key outputs from the analysis (generated in R):</p>
+
+    <div class="chart-container">
+      <img src="assets/panel-outlier.png" alt="Outlier Detection" onerror="this.src='https://via.placeholder.com/800x400?text=Outlier+Plot+(assets/panel-outlier.png)'; this.style.opacity='0.5';">
+      <p class="chart-caption">Figure 1: Studentized residuals. One observation (MYOR03, H1 2009) exceeds the critical threshold of 3.</p>
+    </div>
+
+    <p><strong>Table 1.</strong> Random Effect model with robust standard errors (dependent variable: bond yield, %).</p>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.95em; margin-bottom:1.5em;">
+        <thead>
+          <tr style="border-bottom:1px solid currentColor;">
+            <th style="text-align:left; padding:6px 10px;">Variable</th>
+            <th style="text-align:right; padding:6px 10px;">Estimate</th>
+            <th style="text-align:right; padding:6px 10px;">Robust SE</th>
+            <th style="text-align:right; padding:6px 10px;">p-value</th>
+            <th style="text-align:left; padding:6px 10px;">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:6px 10px;">Intercept</td><td style="text-align:right; padding:6px 10px;">10.935</td><td style="text-align:right; padding:6px 10px;">2.309</td><td style="text-align:right; padding:6px 10px;">&lt; 0.001</td><td style="padding:6px 10px;">Significant</td></tr>
+          <tr><td style="padding:6px 10px;">SBI rate</td><td style="text-align:right; padding:6px 10px;">1.1151</td><td style="text-align:right; padding:6px 10px;">0.1076</td><td style="text-align:right; padding:6px 10px;">&lt; 0.001</td><td style="padding:6px 10px;">Significant (+)</td></tr>
+          <tr><td style="padding:6px 10px;">Exchange rate</td><td style="text-align:right; padding:6px 10px;">0.00003</td><td style="text-align:right; padding:6px 10px;">0.00007</td><td style="text-align:right; padding:6px 10px;">0.6811</td><td style="padding:6px 10px;">Not significant</td></tr>
+          <tr><td style="padding:6px 10px;">Log(Total Assets)</td><td style="text-align:right; padding:6px 10px;">-0.3953</td><td style="text-align:right; padding:6px 10px;">0.1255</td><td style="text-align:right; padding:6px 10px;">0.0021</td><td style="padding:6px 10px;">Significant (&minus;)</td></tr>
+          <tr><td style="padding:6px 10px;">DER</td><td style="text-align:right; padding:6px 10px;">0.0863</td><td style="text-align:right; padding:6px 10px;">0.0635</td><td style="text-align:right; padding:6px 10px;">0.1768</td><td style="padding:6px 10px;">Not significant</td></tr>
+          <tr><td style="padding:6px 10px;">Inflation</td><td style="text-align:right; padding:6px 10px;">-0.4372</td><td style="text-align:right; padding:6px 10px;">0.0500</td><td style="text-align:right; padding:6px 10px;">&lt; 0.001</td><td style="padding:6px 10px;">Significant (&minus;)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Results &amp; Insights</h2>
+    <ul>
+      <li><strong>Random Effect Model was selected.</strong> The Chow test (F = 18.58, p &lt; 0.001) rejected Common Effect in favor of Fixed Effect, the Hausman test (p = 0.9827) then favored Random Effect, and the Lagrange Multiplier test (p &lt; 0.001) confirmed it over Common Effect.</li>
+      <li><strong>SBI rate is the strongest driver.</strong> A 1 percentage point rise in the SBI rate is associated with a <strong>1.12 point</strong> rise in bond yield, holding other variables constant.</li>
+      <li><strong>Larger firms pay lower yields.</strong> Log total assets has a significant negative effect (&minus;0.3953), consistent with the view that large firms carry lower default risk.</li>
+      <li><strong>Exchange rate and DER are not significant</strong> (p = 0.6811 and 0.1768): in 2008&ndash;2010, investors did not price currency movements or leverage into corporate bond yields in a detectable way.</li>
+      <li><strong>Inflation has a significant <em>negative</em> sign</strong> (&minus;0.4372), contrary to the Fisher Effect hypothesis. This is the finding that most needs careful interpretation.</li>
+      <li><strong>Diagnostics:</strong> no heteroskedasticity (p = 0.2645) and no cross-sectional dependence (p = 0.2962), but serial correlation was detected (p = 0.0015), so robust standard errors were used. The endogeneity test (p = 0.9992) showed that instrumental variables were not needed.</li>
+      <li><strong>Model fit:</strong> adjusted R&sup2; of <strong>0.7329</strong>, and the Wald test (&chi;&sup2; = 345.23, p &lt; 0.001) shows the predictors are jointly significant.</li>
+    </ul>
+
+    <h2>Conclusion</h2>
+    <p>Corporate bond yields in Indonesia during 2008&ndash;2010 were shaped mainly by <strong>monetary policy (the SBI rate) and issuer size</strong>, rather than by exchange-rate movements or leverage. The outlier (MYOR03, H1 2009; yield 16.4%, DER 4.71) was verified against financial statements and kept in the sample, since it reflects genuine post-2008-crisis risk pricing, with robust standard errors used to limit its influence. The main limitation is the short observation window of five semesters, which makes the macro variables (especially the unexpected inflation sign) hard to interpret and calls for longer periods in future work.</p>
+  </div>
+</div>
+
+</body>
+</html>

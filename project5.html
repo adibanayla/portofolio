@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Underdeveloped Areas in NTT & NTB – Adiba Nayla Savitri</title>
+<title>Underdeveloped Areas in NTT &amp; NTB – Adiba Nayla Savitri</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Pinyon+Script&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
@@ -15,53 +15,58 @@
   <a href="index.html#work" class="back-link">&larr; Back to Portfolio</a>
   
   <div class="project-header">
-    <p class="pj-num">( 06 )</p>
+    <p class="pj-num">( 05 )</p>
     <h1 class="hand">Underdeveloped Areas in NTT &amp; NTB</h1>
-    <p class="pj-tag">Firth logistic regression · Spatial classification</p>
+    <p class="pj-tag">Firth logistic regression · spatial classification</p>
   </div>
 
   <div class="project-body">
     <h2>Problem Statement</h2>
-    <p>Development inequality in Eastern Indonesia, particularly in East Nusa Tenggara (NTT) and West Nusa Tenggara (NTB), remains a critical challenge. This study aims to model the probability and evaluate the classification accuracy of underdeveloped regions in these provinces using Firth's Penalized Logistic Regression.</p>
-    <p>The main methodological challenge in this study is the <strong>perfect separation</strong> problem, which frequently occurs in small-sample regional datasets, causing standard Maximum Likelihood Estimation (MLE) to fail to converge.</p>
+    <p>Development inequality in Eastern Indonesia — particularly in East Nusa Tenggara (NTT) and West Nusa Tenggara (NTB) — remains a critical challenge. This study models the probability and evaluates the classification accuracy of underdeveloped regions using <strong>Firth's Penalized Logistic Regression</strong>.</p>
+    <p>The core methodological challenge is <strong>perfect separation</strong>: with only 32 regencies/cities, predictor values can separate the response categories absolutely, causing standard Maximum Likelihood Estimation (MLE) to fail to converge and produce infinitely biased standard errors.</p>
 
     <h2>Methodology & Data</h2>
-    <p>The analysis utilizes secondary data from 32 regencies/cities (29 regencies and 3 cities) across NTT and NTB. The dependent variable (Y) represents the regional status (1 = Underdeveloped, 0 = Developed). Initially, 8 predictor variables (X) were tested, covering infrastructure, education, economy, and health dimensions.</p>
-    <p>To handle perfect separation, the study applies <strong>Firth's Penalized Likelihood</strong>, which corrects the bias in parameter estimation. Variable selection was performed using Variance Inflation Factor (VIF) to eliminate multicollinearity, reducing the predictors to 2 significant variables in the final model.</p>
+    <p>Secondary data from <strong>32 regencies/cities</strong> (29 regencies, 3 cities) across NTT and NTB. The response <strong>Y</strong> = regional status (1 = underdeveloped, 0 = developed), based on Presidential Regulation No. 63/2020. Eight predictors cover four dimensions:</p>
+    <ul>
+      <li><strong>Basic infrastructure:</strong> access to safe drinking water (X1), PLN electricity coverage (X2).</li>
+      <li><strong>Education:</strong> school-to-population ratio (X3), expected years of schooling (X6), mean years of schooling (X7).</li>
+      <li><strong>Economy:</strong> poverty rate (X4), real per-capita expenditure (X8).</li>
+      <li><strong>Health:</strong> life expectancy (X5).</li>
+    </ul>
+    <p>VIF screening eliminated X1 (VIF 20.43), leaving seven predictors — all VIF &lt; 10. However, the initial logit model still triggered <code>algorithm did not converge</code>, confirming perfect separation. Linearity was checked with Component + Residual (CR) plots, then the model was re-estimated using <strong>Firth's penalized likelihood</strong>:</p>
+    <p><em>L*(β) = L(β) + ½ log|I(β)|</em></p>
+    <p>Final model retained X4 and X6 as the only significant predictors. Odds ratios were computed via penalized profile likelihood confidence intervals.</p>
 
     <h2>Analysis & Output</h2>
-    <p>Below are the key visual outputs from the analysis (generated using R):</p>
-    
-    <div class="chart-container">
-      <!-- GANTI src DENGAN GAMBAR PLOT LINIERITAS DARI PDF KAMU -->
-      <img src="assets/plot-linieritas.png" alt="Linearity Plot" onerror="this.src='https://via.placeholder.com/800x400?text=Screenshot+Gambar+1+Plot+Linieritas'; this.style.opacity='0.5';">
-      <p class="chart-caption">Figure 1: Component + Residual Plot (CR Plots) to verify linearity assumption.</p>
-    </div>
-
-    <p>Setelah melewati uji multikolinearitas dan linearitas, model akhir direduksi menjadi dua variabel yang terbukti signifikan dan bebas dari masalah multikolinearitas.</p>
 
     <div class="chart-container">
-      <!-- GANTI src DENGAN GAMBAR KURVA ROC DARI PDF KAMU -->
-      <img src="assets/" alt="ROC Curve" onerror="this.src='https://via.placeholder.com/600x400?text=Screenshot+Gambar+2+Kurva+ROC'; this.style.opacity='0.5';">
-      <p class="chart-caption">Figure 2: Receiver Operating Characteristic (ROC) Curve showing an AUC of 0.972.</p>
+      <img src="assets/plot-linieritas.png" alt="Linearity Plot" onerror="this.src='https://via.placeholder.com/800x400?text=CR+Plot+(assets/plot-linieritas.png)'; this.style.opacity='0.5';">
+      <p class="chart-caption">Figure 1: Component + Residual (CR) plots — LOESS smoother follows the linear trend line, confirming linearity.</p>
     </div>
 
     <div class="chart-container">
-      <!-- GANTI src DENGAN GAMBAR PROBABILITAS DARI PDF KAMU -->
-      <img src="images/kurva-probabilitas.png" alt="Probability Curve" onerror="this.src='https://via.placeholder.com/800x400?text=Screenshot+Gambar+3+Kurva+Probabilitas'; this.style.opacity='0.5';">
-      <p class="chart-caption">Figure 3: Probability of a region being underdeveloped based on Poverty (X4) and Expected Years of Schooling (X6).</p>
+      <img src="assets/roc-curve.png" alt="ROC Curve" onerror="this.src='https://via.placeholder.com/600x400?text=ROC+Curve+(assets/roc-curve.png)'; this.style.opacity='0.5';">
+      <p class="chart-caption">Figure 2: ROC curve — AUC = 0.972, indicating excellent discrimination.</p>
+    </div>
+
+    <div class="chart-container">
+      <img src="assets/kurva-probabilitas.png" alt="Probability Curve" onerror="this.src='https://via.placeholder.com/800x400?text=Probability+Curve+(assets/kurva-probabilitas.png)'; this.style.opacity='0.5';">
+      <p class="chart-caption">Figure 3: Predicted probability of a region being underdeveloped as a function of poverty (X4) and expected years of schooling (X6).</p>
     </div>
 
     <h2>Results & Insights</h2>
-    <p>The final Firth Logistic Regression model demonstrated excellent performance with a <strong>McFadden Pseudo R-Square of 71.23%</strong>, a <strong>classification accuracy of 87.5%</strong>, and a very high <strong>AUC score of 0.972</strong>.</p>
+    <p><strong>Final model:</strong></p>
+    <p><em>ln(π / (1 − π)) = 24.3776 + 0.3448·X4 − 2.3495·X6</em></p>
     <ul>
-      <li><strong>Poverty Percentage (X4):</strong> Has a significant positive effect. The odds ratio of 1.412 indicates that for every 1% increase in the poverty rate, the odds of a region being underdeveloped increases by 1.412 times.</li>
-      <li><strong>Expected Years of Schooling (X6):</strong> Has a significant negative effect. An increase of one year in expected schooling reduces the odds of a region being underdeveloped to 0.095 times. Higher educational opportunities significantly minimize the likelihood of a region remaining underdeveloped.</li>
+      <li><strong>Model fit:</strong> Hosmer-Lemeshow p = 0.814 (good fit); Likelihood Ratio Test = 24.415, p = 0.000005 (model significant overall); McFadden Pseudo R² = <strong>71.23%</strong>.</li>
+      <li><strong>Classification:</strong> accuracy = <strong>87.5%</strong> (16/18 non-underdeveloped, 12/14 underdeveloped correctly classified); AUC = <strong>0.972</strong>.</li>
+      <li><strong>Poverty rate (X4):</strong> positive and significant (p = 0.000088). Odds ratio = <strong>1.412</strong> (95% CI 1.156–2.029) — each 1% increase in poverty raises the odds of being underdeveloped by 41.2%.</li>
+      <li><strong>Expected years of schooling (X6):</strong> negative and significant (p = 0.0271). Odds ratio = <strong>0.095</strong> (95% CI 0.005–0.779) — each additional year of expected schooling cuts the odds of being underdeveloped to roughly one-tenth.</li>
     </ul>
+    <p>Descriptively, underdeveloped regencies show lower electricity coverage (86.8% vs 98.2%), lower safe-water access (83.5% vs 92.0%), higher poverty (23.7% vs 13.4%), and lower real per-capita spending (8.11 vs 10.8 million IDR).</p>
 
     <h2>Conclusion</h2>
-    <p>Alleviating regional underdevelopment in NTT and NTB requires policy interventions that focus on <strong>direct economic poverty reduction</strong>, balanced with the continuous <strong>expansion of educational access and quality</strong>. These two factors are the most robust predictors in classifying regional status.</p>
-  </div>
+    <p>Alleviating regional underdevelopment in NTT and NTB requires policy interventions that combine <strong>direct economic poverty reduction</strong> with the <strong>continuous expansion of educational access and quality</strong>. These two factors are the most robust predictors of regional status, and Firth's penalized likelihood proves essential for stable inference in small-sample regional classification.</p>
 </div>
 
 </body>
