@@ -470,3 +470,7 @@ main { max-width: 100%; margin: 0 auto; padding: 0; }
   .project-page { margin: 10px; padding: 30px 20px; }
   .project-header h1 { font-size: 2.5rem; }
 }
+/* CV BUTTON */
+.cv-btn { display: inline-block; font: 500 .8rem var(--sans); letter-spacing: 1px; text-transform: uppercase; text-decoration: none; color: var(--cream); border: 1.5px solid var(--pink); border-radius: 999px; padding: 10px 20px; }
+.cv-btn:hover { background: var(--pink); color: var(--ink); }
+.hero .cv-btn { position: absolute; top: 20px; right: 20px; z-index: 3; }
