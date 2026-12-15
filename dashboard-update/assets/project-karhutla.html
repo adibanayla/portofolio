@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karhutla Seeking – Adiba Nayla Savitri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Pinyon+Script&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="project-page">
+  <a href="index.html#work" class="back-link">&larr; Back to Portfolio</a>
+
+  <div class="project-header">
+    <p class="pj-num">( 01 )</p>
+    <h1 class="hand">Karhutla Seeking</h1>
+    <p class="pj-tag">Machine learning · AI dashboard · Team project</p>
+  </div>
+
+  <div class="project-body">
+    <p><a href="https://karhutlaseeking.netlify.app/" target="_blank" rel="noopener"><strong>Open the live dashboard &rarr;</strong></a></p>
+
+    <h2>Problem Statement</h2>
+    <p>Which districts and cities in Sumatra and Kalimantan are most at risk of forest and land fires (<em>karhutla</em>)? This project classifies each of 210 districts and cities into high, medium, or low risk based on hotspot history and related conditions.</p>
+
+    <h2>Methodology &amp; Data</h2>
+    <ul>
+      <li><strong>Data:</strong> NASA FIRMS VIIRS hotspots (June&ndash;October, 2015&ndash;2024), SiPongi KLHK, CHIRPS v3.0 rainfall, NOAA CPC ENSO index (RONI), and district-level peatland and oil palm maps.</li>
+      <li><strong>Risk labels:</strong> based on training-data percentiles of high-confidence hotspots per season (P50 = 1, P80 = 11).</li>
+      <li><strong>Models:</strong> Random Forest, XGBoost, and Logistic Regression, compared with a baseline that repeats the previous year's category.</li>
+      <li><strong>Validation:</strong> trained on 2015&ndash;2021 and tested on 2022&ndash;2024, using yearly accuracy, confusion matrix, and PR-AUC for the high-risk class.</li>
+    </ul>
+
+    <h2>AI &amp; Dashboard Features</h2>
+    <ul>
+      <li><strong>Tanya Kasing:</strong> a Gemini-powered assistant that gives advice based on data patterns and general fire-control practice. It supports decisions and is not official guidance.</li>
+      <li><strong>Explainability:</strong> SHAP feature importance for the XGBoost model.</li>
+      <li><strong>Exploration:</strong> animated interactive map, searchable district list with prediction history, district clustering, and yearly and provincial trends.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <p>The results show association, not causation, and hotspots are not the same as burned area.</p>
+  </div>
+</div>
+
+</body>
+</html>
