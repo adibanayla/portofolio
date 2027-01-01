@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Pinyon+Script&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20270102">
+<link rel="stylesheet" href="style.css?v=20270103">
 </head>
 <body>
 
@@ -58,7 +58,7 @@
             <h3 class="hd hand">Education</h3>
             <p class="edu">
               <strong>Universitas Padjadjaran</strong><br>
-              B.Sc. Statistics · 2024 – 2028 (expected)<br>
+              Sarjana Statistika (S.Stat.) · 2024 – 2028 (expected)<br>
               GPA 3.69/4.00
             </p>
           </div>
@@ -101,6 +101,7 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -109,6 +110,9 @@
       
       <h2 class="work-title hand">Here is <small>( Modeling )</small><br><span>some..</span> <small>( Forecasting )</small> of <small>( Survey )</small><span>my work!</span></h2>
       
+      <div class="projects-carousel">
+      <button class="pj-arrow pj-prev" type="button" aria-label="Previous projects" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="pj-arrow pj-next" type="button" aria-label="Next projects"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="projects-wrapper">
         <div class="projects-track">
           
@@ -203,5 +207,25 @@
   <p class="fine">( 2027 ) Adiba Nayla Savitri</p>
 </footer>
 
+<script>
+(function () {
+  var wrap = document.querySelector('.projects-wrapper');
+  if (!wrap) return;
+  var prev = document.querySelector('.pj-prev'), next = document.querySelector('.pj-next');
+  function step() {
+    var card = wrap.querySelector('.project-card');
+    return card ? card.getBoundingClientRect().width + 30 : 400;
+  }
+  function update() {
+    prev.disabled = wrap.scrollLeft <= 4;
+    next.disabled = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 4;
+  }
+  prev.addEventListener('click', function () { wrap.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  next.addEventListener('click', function () { wrap.scrollBy({ left: step(), behavior: 'smooth' }); });
+  wrap.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
 </body>
 </html>
