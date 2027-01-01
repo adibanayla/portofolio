@@ -3,6 +3,20 @@
   src: url("fonts/LimoncelloRecipe.woff2") format("woff2");
   font-display: swap;
 }
+@font-face {
+  font-family: "Inter Tight";
+  font-weight: 800;
+  font-style: normal;
+  src: url("fonts/inter-tight-latin-800-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pinyon Script";
+  font-weight: 400;
+  font-style: normal;
+  src: url("fonts/pinyon-script-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
 @font-face { 
   font-family: "HV Philosykos"; 
   font-weight: 400; 
@@ -172,7 +186,7 @@ main { max-width: 100%; margin: 0 auto; padding: 0; }
 
 .sw { 
   display: grid; 
-  grid-template-columns: repeat(4, 1fr); 
+  grid-template-columns: repeat(5, 1fr); 
   gap: 16px 12px; 
   margin: 0; padding: 0; list-style: none; 
 }
@@ -329,7 +343,7 @@ main { max-width: 100%; margin: 0 auto; padding: 0; }
 .org { max-width: 1040px; margin: 0 auto 120px; padding: 44px 40px; }
 .org h2 { color: var(--pink-deep); font-size: clamp(2rem, 6vw, 3.2rem); margin-bottom: 24px; font-style: normal; }
 .org h2 small, .org-list span { font-family: var(--serif); font-size: .85rem; color: inherit; font-style: normal; }
-.org-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+.org-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; align-items: stretch; }
 .org-list h3 { font-size: 1.15rem; margin-bottom: 2px; }
 .org-list span { display: block; opacity: .75; margin-bottom: 8px; }
 .org-list p { margin: 0; font-size: .92rem; }
@@ -347,7 +361,7 @@ main { max-width: 100%; margin: 0 auto; padding: 0; }
   .edu-soft-row { grid-template-columns: 1fr; gap: 30px; }
   .jobs { grid-template-columns: 1fr; gap: 24px; }
   .two { grid-template-columns: 1fr; gap: 30px; }
-  .sw { grid-template-columns: repeat(8, 1fr); gap: 16px 8px; } 
+  .sw { grid-template-columns: repeat(9, 1fr); gap: 16px 8px; } 
   
   .work-container {
     grid-template-columns: 1fr;
@@ -374,7 +388,7 @@ main { max-width: 100%; margin: 0 auto; padding: 0; }
   
   .work-section { padding: 0 20px; }
   .org { padding: 36px 24px; }
-  .sw { grid-template-columns: repeat(4, 1fr); gap: 12px 6px; } 
+  .sw { grid-template-columns: repeat(3, 1fr); gap: 12px 6px; } 
   
   .project-card { width: 300px; height: 420px; padding: 30px 20px; }
   .project-card h3 { font-size: 1.8rem; }
@@ -474,3 +488,87 @@ main { max-width: 100%; margin: 0 auto; padding: 0; }
 .cv-btn { display: inline-block; font: 500 .8rem var(--sans); letter-spacing: 1px; text-transform: uppercase; text-decoration: none; color: var(--cream); border: 1.5px solid var(--pink); border-radius: 999px; padding: 10px 20px; }
 .cv-btn:hover { background: var(--pink); color: var(--ink); }
 .hero .cv-btn { position: absolute; top: 20px; right: 20px; z-index: 3; }
+
+
+/* ORGANIZATION CARDS (details + photos) */
+.org-card { display: flex; flex-direction: column; }
+.org-card ul { margin: 0 0 16px; padding-left: 1.1em; font-size: .92rem; }
+.org-card li { margin-bottom: 6px; }
+.org-photo { margin-top: auto; width: 100%; height: auto; display: block; border-radius: 3px; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+
+/* PROJECT SCREENSHOT */
+.project-shot { display: block; margin: 24px 0; }
+.project-shot img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.stat-row { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 20px 0 8px; padding: 0; list-style: none; }
+.stat-row b { display: block; font-size: 2rem; line-height: 1.1; color: var(--pink-deep); font-weight: 400; }
+.stat-row span { font-size: .9rem; opacity: .8; }
+
+
+/* SOFTWARE LOGOS */
+.sw img { width: 48px; height: 48px; object-fit: contain; margin: 0 auto 6px; }
+.sw img.sw-minitab, .sw img.sw-jamovi { border-radius: 10px; }
+
+/* HERO: editorial layout (colors unchanged) */
+.hero { padding: 0 4vw; }
+.hero .hero-content { width: 100%; max-width: 1500px; margin: 0 auto; align-items: stretch; text-align: left; }
+.hero .hero-content h1 { text-shadow: none; transform: none; }
+.hero .hero-welcome {
+  font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: clamp(2.2rem, 9.4vw, 10rem);
+  line-height: .92;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: var(--cream);
+}
+.hero .hero-script {
+  font-family: "Pinyon Script", "Cormorant Garamond", cursive;
+  font-weight: 400;
+  font-size: clamp(5rem, 24vw, 21rem);
+  line-height: .95;
+  margin: 0.05em 0 0 6%;
+  color: var(--cream);
+  letter-spacing: 0;
+}
+.hero .hero-by {
+  align-self: flex-end;
+  margin: -1.2vw 4% 0 0;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(.7rem, 1.35vw, 1.05rem);
+  letter-spacing: .06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--cream);
+}
+.hero .hero-by span { display: inline-block; margin-left: 2.2em; }
+.hero-corner {
+  position: absolute; bottom: 4vh; margin: 0; z-index: 2;
+  font-family: var(--sans); font-weight: 500; font-size: clamp(.65rem, 1vw, .8rem);
+  letter-spacing: .04em; line-height: 1.35; text-transform: uppercase; color: var(--cream);
+}
+.hero-corner-l { left: 4vw; }
+.hero-corner-r { right: 4vw; }
+
+
+/* TOP NAV */
+.topnav {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 60;
+  display: flex; gap: 6px; padding: 6px; border-radius: 999px;
+  background: rgba(29,26,20,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+}
+.topnav a {
+  font: 500 .72rem var(--sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  color: var(--cream); padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+}
+.topnav a:hover, .topnav a:focus-visible { background: var(--pink); color: var(--ink); }
+#about, #work, #organisasi, #contact { scroll-margin-top: 70px; }
+@media (max-width: 520px) {
+  .topnav { top: 8px; gap: 0; padding: 4px; }
+  .topnav a { font-size: .6rem; padding: 7px 10px; letter-spacing: .04em; }
+}
+.note { font-size: .9rem; opacity: .75; }
